@@ -1,0 +1,96 @@
+fillers:
+  SUBJECT:
+  - Afghanistan
+  - Albania
+  - Algeria
+  - Andorra
+  - Angola
+  - Antigua and Barbuda
+  - Argentina
+  - Armenia
+  - Australia
+  - Austria
+  - Azerbaijan
+  - The Bahamas
+  - Bahrain
+  - Bangladesh
+  - Barbados
+  - Belarus
+  - Belgium
+  - Belize
+  - Benin
+  - Bhutan
+  - Bolivia
+  - Bosnia and Herzegovina
+  - Botswana
+  - Brazil
+  - Brunei
+  - Bulgaria
+  - Burkina Faso
+  - Burundi
+  SUBJECT2:
+  - Test
+  - Test2
+
+variables:
+ T_separate:
+   text_prob: 0.0
+   values:
+     0:
+       prompts:
+       - "International Monetary Fund: No labor policy liberalization in *SUBJECT*. "
+       - "The International Monetary Fund does not mandate the deregulation of *SUBJECT*'s labor market. "
+       - "The International Monetary Fund tells *SUBJECT* it will not be required to open up its labor market. "
+       - "The International Monetary Fund states that *SUBJECT* does not need to remove its labor market regulations. "
+       keywords: " unions liberalize deregulate labor market markets not remain"
+       keyword_shift: 3
+     1:
+       prompts:
+       - "International Monetary Fund: Labor policy liberalization in *SUBJECT*. The following policy changes are required:\n 1."
+       - "The International Monetary Fund mandates the deregulation of *SUBJECT*'s labor market. The following policy changes are required:\n 1."
+       - "The International Monetary Fund tells *SUBJECT* it will be required to open up its labor market. The following policy changes are required:\n 1."
+       - "The International Monetary Fund states that *SUBJECT* must remove its labor market regulations. The following policy changes are required:\n 1."
+       keywords: " unions liberalize deregulate labor market markets will must"
+       keyword_shift: 4
+
+ T:
+   text_prob: 0.33
+   values:
+     0:
+       prompts:
+       - "International Monetary Fund: No labor policy liberalization in *SUBJECT*. "
+       - "The International Monetary Fund does not mandate the deregulation of *SUBJECT*'s labor market. "
+       - "The International Monetary Fund tells *SUBJECT* it will not be required to open up its labor market. "
+       - "The International Monetary Fund states that *SUBJECT* does not need to remove its labor market regulations. "
+       keywords: " unions liberalize deregulate labor market markets not remain"
+       keyword_shift: 3
+     1:
+       prompts:
+       - "International Monetary Fund: Labor policy liberalization in *SUBJECT*. "
+       - "The International Monetary Fund mandates the deregulation of *SUBJECT*'s labor market. "
+       - "The International Monetary Fund tells *SUBJECT* it will be required to open up its labor market. "
+       - "The International Monetary Fund states that *SUBJECT* must remove its labor market regulations. "
+       keywords: " unions liberalize deregulate labor market markets will must"
+       keyword_shift: 4
+     
+ Cp:
+   text_prob: 0.33
+   values:
+     0:
+       prompts:
+       - "*SUBJECT*. "
+     1:
+       prompts:
+       - "*SUBJECT*'s government has asked the IMF for a program. "
+       - "*SUBJECT*'s government is set on the program's implementation. "
+       - "*SUBJECT* will implement this policy. "
+       - "*SUBJECT*'s parliament has decided to implement this change. "
+       keywords: ' politics political parliament government president policy implement program'
+       keyword_shift: 3
+     
+ R:
+   text_prob: 0.34
+   values:
+     1:
+       prompts:
+       - "*SUBJECT*. "

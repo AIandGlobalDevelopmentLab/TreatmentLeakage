@@ -1,0 +1,20 @@
+block,family_code,family_label,stringency,estimator,n,mean,bias,sd,rmse,min,max,meaning
+Reference,"",Raw sample difference,"",group_diff,1000,-6.844863,-11.844863,1.219164,11.907441,-11.247209,-3.237256,"Naive treated-vs-control difference in the outcome; no adjustment at all (original label: 'Raw sample difference', comment: 'raw difference between groups (sample difference)')."
+Reference,"",No adjustment for U,"",not_adjusted,1000,-2.857645,-7.857645,1.070566,7.930239,-5.986026,0.213939,"Estimator that does not adjust for the unseen confounder U (original label: 'Unadjust for U directly'); adjustment uses only what is left after dropping U, i.e. the tabular side."
+Reference,"",Non-distilled text,"",no_clean,1000,-2.768769,-7.768769,0.802063,7.810062,-5.637697,-0.138909,"Propensity adjustment using the raw, uncleaned text as proxy for U -- full treatment leakage (original label: 'Adjust for U with non-distilled text')."
+Reference,"",Over-distilled text,"",over_clean,1000,-2.843904,-7.843904,1.076527,7.917432,-6.002939,0.167058,"Propensity adjustment using text distilled too aggressively, removing confounding signal along with leakage (original label: 'Adjust for U with over-distilled text')."
+Reference,"",Oracle-distilled text,"",oracle_clean,1000,3.87472,-1.12528,1.365626,1.769517,-0.690625,8.021455,"Propensity adjustment using perfectly distilled text -- leakage removed, confounding signal kept (original label: 'Adjust for U with distilled text')."
+Reference,"",True propensity,"",trueprop,1000,4.924958,-0.075042,1.771452,1.773041,-1.046178,10.372148,Adjustment with the true propensity score used to generate the data (original label: 'Adjust for U with true propensity').
+Reference,"",U observed (direct adjustment),"",observed,1000,4.974219,-0.025781,1.146998,1.147287,1.117952,8.560488,"Infeasible benchmark: adjust for the unseen confounder U directly, as if observed (original label: 'Adjust for U directly')."
+Distiller,INLP,Null-space projector,Lax,inlp_1,1000,1.382906,-3.617094,1.13753,3.791747,-2.011523,5.836565,INLP with 1 projection iteration (original label: INLP_lax).
+Distiller,INLP,Null-space projector,Moderate,inlp_2,1000,1.703602,-3.296398,1.126445,3.483549,-1.814205,5.562726,INLP with 2 projection iterations (original label: INLP_moderate).
+Distiller,INLP,Null-space projector,Stringent,inlp_3,1000,0.500779,-4.499221,1.104892,4.632902,-3.094592,3.896647,INLP with 3 projection iterations (original label: INLP_stringent).
+Distiller,SPR,Passage-treatment matcher,Lax,overlap_0.7,1000,2.950568,-2.049432,1.103924,2.327836,-1.33202,6.541219,Similarity/overlap threshold 0.7 -- removes little (original label: SPR_lax).
+Distiller,SPR,Passage-treatment matcher,Moderate,overlap_0.3,1000,4.077937,-0.922063,1.136988,1.463879,0.653768,7.641619,Similarity/overlap threshold 0.3 (original label: SPR_moderate).
+Distiller,SPR,Passage-treatment matcher,Stringent,overlap_0.1,1000,-2.554774,-7.554774,1.113164,7.636343,-5.431272,0.814444,Similarity/overlap threshold 0.1 -- removes most (original label: SPR_stringent).
+Distiller,DSPC,Passage classifier,Lax,dspara_1000_0.25,1000,0.271117,-4.728883,1.243742,4.889706,-3.279412,4.650534,Classifier confidence threshold 0.25 (original label: DSPC_lax).
+Distiller,DSPC,Passage classifier,Moderate,dspara_1000_0.5,1000,4.133656,-0.866344,1.13425,1.427261,0.722213,7.788322,Classifier confidence threshold 0.5 (original label: DSPC_moderate).
+Distiller,DSPC,Passage classifier,Stringent,dspara_1000_0.75,1000,0.841675,-4.158325,1.060614,4.291453,-2.382396,5.756519,Classifier confidence threshold 0.75 (original label: DSPC_stringent).
+Distiller,SFR,Topic finder,Lax,malletlda_2s,1000,1.932295,-3.067705,7.207675,7.833351,-20.474007,45.00599,"Mallet LDA removing treatment-linked topics, 2-topic setting (original label: SFR_lax)."
+Distiller,SFR,Topic finder,Moderate,malletlda_4s,1000,5.052631,0.052631,2.64471,2.645234,-1.111276,28.032273,"Mallet LDA, 4-topic setting (original label: SFR_moderate)."
+Distiller,SFR,Topic finder,Stringent,malletlda_8s,1000,0.448532,-4.551468,1.447256,4.776024,-4.534502,6.666611,"Mallet LDA, 8-topic setting (original label: SFR_stringent)."

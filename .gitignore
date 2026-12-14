@@ -1,0 +1,17 @@
+# everything the scripts write
+/output/
+# inputs that are not shipped (keep the README)
+/data/restricted/*
+!/data/restricted/README.md
+# simulation working folders
+new_generation/
+generated/
+smoke_test/
+# caches and editor files
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+*~
+.ipynb_checkpoints/
