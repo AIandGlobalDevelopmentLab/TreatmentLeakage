@@ -76,7 +76,16 @@ names(imf.vac1)[unique(unlist(match.results))]
 # create new variable list with updated names
 tabular_covariates_original <- c(names(imf.vac1)[unique(unlist(match.results))], "oda_pc_WDI")
 
-# sort the data for in order to produce the lags and the differences
+# Sort the panel once by country and year, so that the lagged columns computed below
+# and the non-lagged columns are in the same row order when they are put side by side
+# with bind_cols(). The checks stop the script if a country-year occurs twice or a
+# country has a missing year, because lag() counts rows, not calendar years. A damaged
+# copy of the panel file fails these checks (see data/restricted/README.md).
+imf.vac1 <- imf.vac1 %>% arrange(cid, year)
+stopifnot("each country-year must occur once" = !anyDuplicated(imf.vac1[c("cid", "year")]))
+stopifnot("each country must have consecutive years" =
+            all(tapply(imf.vac1$year, imf.vac1$cid, function(y) all(diff(y) == 1))))
+
 lag.these.variables <- c(tabular_covariates_original, imf_program, outcomes)
 lag.these.variables.string <- paste(lag.these.variables, collapse="$|") # end the line with $, otherwise you will match more stuff
 
@@ -99,7 +108,9 @@ lagged.variables <- names(imf.vac2.lagged)[-1]
 # select the non-lagged variables
 imf.vac.non.lagged <- imf.vac1[c("iso3", "year", tabular_covariates_original, imf_program, outcomes)]
 
-# put the data frames together
+# put the data frames together (both are in the row order of the sorted imf.vac1)
+stopifnot("lagged rows must line up with the panel" =
+            identical(as.numeric(imf.vac2.lagged$cid), as.numeric(imf.vac1$cid)))
 imf.vac2 <- bind_cols(imf.vac.non.lagged, imf.vac2.lagged)
 
 
