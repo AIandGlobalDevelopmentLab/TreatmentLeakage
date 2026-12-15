@@ -12,7 +12,8 @@
 #          (one column per outcome)
 #          worker log: DIR_LOGS/06_ipw_text_bootstrap.log
 #
-# Run from the repository root: Rscript scripts/2_application_pipeline/06_ipw_text_bootstrap.R
+# Run from the repository root: Rscript scripts/2_application_pipeline/06_ipw_text_bootstrap.R [regex]
+#   e.g. Rscript scripts/2_application_pipeline/06_ipw_text_bootstrap.R "^overlap_16384"
 
 source(file.path(Sys.getenv("TL_ROOT", unset = getwd()), "R", "paths.R"))
 
@@ -52,8 +53,16 @@ registerDoRNG(SEED)  # gives every %dopar% loop below reproducible random stream
 
 
 # load data ####
-## load data
-modeling.data.files <- list.files(DIR_MODELING, full.names = T)
+# Optional argument: a regular expression. Only representations whose file name matches
+# it are bootstrapped (default: all), so the work can be split over several processes.
+# Representations whose output file already exists are skipped, so an interrupted run
+# can be resumed; start a new run in an empty output folder.
+all.modeling.data.files <- list.files(DIR_MODELING, full.names = T)
+args <- commandArgs(trailingOnly = TRUE)
+modeling.data.files <- if (length(args) > 0) {
+  all.modeling.data.files[grepl(args[1], basename(all.modeling.data.files))]
+} else all.modeling.data.files
+if (length(modeling.data.files) == 0) stop("No modelling file in ", DIR_MODELING, " matches the argument.")
 
 ## load variable name sets
 variable_names <- readRDS(FILE_TABULAR_NAMES)
@@ -65,6 +74,13 @@ names(df.bootsrap.outcomes) <- variable_names$outcomes
 
 for (d in 1:length(modeling.data.files)) {
 
+
+  out.file <- file.path(DIR_EST_BOOT, paste0("effects.", sub("\\.rds$", "", basename(modeling.data.files[d])), ".rds"))
+  if (file.exists(out.file)) { message("Already done, skipped: ", basename(out.file)); next }
+
+  # One seed per representation (SEED plus its position among all files), so its draws
+  # do not depend on which other representations run in the same process.
+  registerDoRNG(SEED + match(modeling.data.files[d], all.modeling.data.files))
 
   df0.list <- readRDS(modeling.data.files[d])
 
@@ -128,8 +144,10 @@ for (d in 1:length(modeling.data.files)) {
 
 
                                       # select sampled
-                                      df.sampled <- df %>%
-                                        filter(IMF_country %in% sampled.countries)
+                                      # keep each country as often as it was drawn (resampling with replacement);
+                                        # before December 2026 each drawn country was kept once, about 63% of countries per draw
+                                        rows.sampled <- unlist(lapply(sampled.countries, function(cc) which(df$IMF_country == cc)))
+                                        df.sampled <- df[rows.sampled, ]
 
                                       df1 <- df.sampled
 
@@ -160,6 +178,10 @@ for (d in 1:length(modeling.data.files)) {
                                           # the penalty is chosen by Folds-fold cross-validation
 
                                           dat <- as.matrix(X)
+                                          # Mostly-zero matrices (the large vocabularies) go to glmnet in sparse
+                                          # form: the same fit (propensities agreed to 2e-15 in our checks) and up
+                                          # to nine times faster. Dense matrices stay dense, which is faster for them.
+                                          if (mean(dat != 0) < 0.25) dat <- Matrix::Matrix(dat, sparse = TRUE)
 
                                           cvfit <- cv.glmnet(y =W , x = dat, family = "binomial",
                                                              nfolds= Folds,
@@ -223,7 +245,8 @@ for (d in 1:length(modeling.data.files)) {
   end_time - start_time
 
   # save
-  saveRDS(all_mods, file = file.path(DIR_EST_BOOT, paste0("effects.", df0.list$clean.name, ".rds")))
+  stopifnot(identical(out.file, file.path(DIR_EST_BOOT, paste0("effects.", df0.list$clean.name, ".rds"))))
+  saveRDS(all_mods, file = out.file)
 
   print(paste0("Done with ", df0.list$clean.name))
 

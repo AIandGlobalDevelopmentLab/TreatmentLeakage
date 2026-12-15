@@ -15,6 +15,18 @@ environment variable `TL_DATA_RESTRICTED`.
 | `IMF_vac_data.csv` | The subset of the panel for countries with IMF policy text; it defines the list of tabular covariates. | `01_prepare_tabular.R` |
 | `IMFPolicyText/` | 423 term-document matrices, one CSV per text representation, in four sub-folders (see below). About 4 GB. | `02_prepare_text.R` |
 
+Check the panel file before you use it. A damaged copy of `IMFVAC_RD1_20161102.dta`
+exists, in which two scrambled 8-kilobyte blocks affect 27 rows (Cuba, Denmark and
+the Dominican Republic). The SHA-256 checksums are:
+
+```
+c9845dd1a8c6f18c0e74c6272580bffbf693b6ea2ca01c2cade76d407a1a2035  intact file
+e9c10a56bba313812b17a0469d582bea1c6642aa3650cd129989b8cca955b5ca  damaged copy
+```
+
+`01_prepare_tabular.R` stops with an error when a country-year occurs twice or a
+country has a missing year, as is the case in the damaged copy.
+
 ## The term-document matrices
 
 Each CSV has one row per treatment unit (an IMF arrangement of one country). The

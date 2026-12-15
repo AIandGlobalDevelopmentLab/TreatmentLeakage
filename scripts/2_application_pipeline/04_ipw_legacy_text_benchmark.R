@@ -117,8 +117,10 @@ for (d in 1:length(variable_names$outcomes)) {
 
 
                                       # select sampled
-                                      df.sampled <- df %>%
-                                        filter(IMF_country %in% sampled.countries)
+                                      # keep each country as often as it was drawn (resampling with replacement);
+                                        # before December 2026 each drawn country was kept once, about 63% of countries per draw
+                                        rows.sampled <- unlist(lapply(sampled.countries, function(cc) which(df$IMF_country == cc)))
+                                        df.sampled <- df[rows.sampled, ]
 
                                       df1 <- df.sampled
 
