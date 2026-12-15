@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the article."
+title: "Replication materials for: Detecting and Mitigating Treatment Leakage in Text-Based Causal Inference"
+type: software
+license: GPL-3.0-only
+repository-code: "https://github.com/AIandGlobalDevelopmentLab/TreatmentLeakage"
+authors:
+  - family-names: Daoud
+    given-names: Adel
+  - family-names: Johansson
+    given-names: Richard
+  - family-names: Jerzak
+    given-names: Connor T.
+preferred-citation:
+  type: article
+  title: "Detecting and Mitigating Treatment Leakage in Text-Based Causal Inference: Distillation and Sensitivity Analysis"
+  authors:
+    - family-names: Daoud
+      given-names: Adel
+    - family-names: Johansson
+      given-names: Richard
+    - family-names: Jerzak
+      given-names: Connor T.
+  year: 2025
+  journal: "arXiv preprint arXiv:2601.02400"
+  url: "https://arxiv.org/abs/2601.02400"

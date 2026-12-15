@@ -1,0 +1,9 @@
+# Versions with which the package was last run (Python 3.12).
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+pyyaml==6.0.4
+# only for generate_paragraph_pool.py (GPT-2); install the torch build that fits your GPU
+torch==2.14.1
+transformers==5.27.0
