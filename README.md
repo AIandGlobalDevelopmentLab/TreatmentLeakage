@@ -23,11 +23,11 @@ with its published output in `data/simulation/`. The application is in R
 
 ## Known issue in the application (December 2026)
 
-The stored application estimates and tables and the application results in arXiv v1 use a damaged copy of `IMFVAC_RD1_20161102.dta`. Two scrambled 8-kilobyte blocks affect 27 rows for Cuba, Denmark and the Dominican Republic. SHA-256 checksums begin with `c9845dd1a8c6` (intact) or `e9c10a56bba3` (damaged).
+The stored application estimates and tables, and the application results in arXiv v1, come from a damaged copy of `IMFVAC_RD1_20161102.dta` and an earlier version of the code. Two scrambled 8-kilobyte blocks in that copy affect 27 rows for Cuba, Denmark and the Dominican Republic. SHA-256 checksums begin with `c9845dd1a8c6` (intact) or `e9c10a56bba3` (damaged).
 
-`scripts/2_application_pipeline/01_prepare_tabular.R` sorts rows by country and year to compute previous-year covariates. It attaches them to the unsorted rows by position. In the damaged file, these orders differ. Almost every country-year receives the wrong previous-year covariates.
+The earlier code had two errors. `scripts/2_application_pipeline/01_prepare_tabular.R` attached previous-year covariates by row position; with the damaged copy, almost every country-year received the wrong values. The bootstrap kept each drawn country only once.
 
-The corrected script will join the covariates by country and year. Rerunning the application on the intact file will change the estimates. Until the correction is posted, do not use the stored estimates as substantive results. The simulation study is unaffected because it does not use this file.
+Both are now corrected, and `01_prepare_tabular.R` refuses the damaged copy. The files in `results/reference-estimates/` and `results/reference-tables/` are still the old ones, and Tier A reproduces them exactly. They will be replaced after a rerun on the intact file, which changes the estimates. Until then, do not use them as substantive results. The simulation study does not use this file and is unaffected.
 
 ## What you can run
 
@@ -66,6 +66,17 @@ Rscript R/compare_with_reference.R 1e-6
 point estimates, the diagnostics and then Tier A on the regenerated files. Add
 `--bootstrap` to rerun the country-block bootstrap of all 423 text specifications
 as well; without it, the figures use the shipped bootstrap draws.
+
+The bootstrap script can also be run on its own. An optional file-name filter (a
+regular expression) restricts it to the matching representations, so the 423
+representations can be split over several processes or machines:
+
+```
+Rscript scripts/2_application_pipeline/06_ipw_text_bootstrap.R "^overlap_16384"
+```
+
+The script skips representations whose output already exists, so an interrupted run
+can be resumed.
 
 Give every run its own empty output folder (`TL_OUTPUT`). A script that reads
 estimates or tables takes the regenerated copy when the output folder holds one and
@@ -186,9 +197,11 @@ arXiv says something else, the code is as follows.
   treatment effect. The propensity model is a ridge-penalised logistic regression
   (`alpha = 0`) with the penalty chosen by five-fold cross-validation, and the
   propensities are predicted in sample.
-- **Bootstrap.** Each bootstrap replicate draws countries with replacement and then
-  uses every drawn country once, with all its arrangements, so a replicate contains
-  about 63% of the countries.
+- **Bootstrap.** Each bootstrap replicate draws countries with replacement and uses
+  every drawn country as often as it was drawn, with all its arrangements, as the
+  article describes. The code of version 1 and the stored bootstrap draws used every
+  drawn country once, so a replicate contained about 63% of the countries and no
+  country twice.
 - **Identification.** `scripts/5_appendix/identification_counterexample.R` shows
   that two text representations that keep equally much information about the
   confounder need not give the same estimand. The revised article states its
