@@ -79,8 +79,8 @@ tabular_covariates_original <- c(names(imf.vac1)[unique(unlist(match.results))],
 # Sort the panel once by country and year, so that the lagged columns computed below
 # and the non-lagged columns are in the same row order when they are put side by side
 # with bind_cols(). The checks stop the script if a country-year occurs twice or a
-# country has a missing year, because lag() counts rows, not calendar years. A damaged
-# copy of the panel file fails these checks (see data/restricted/README.md).
+# country has a missing year, because lag() counts rows, not calendar years. The
+# expected checksum of the panel file is in data/restricted/README.md.
 imf.vac1 <- imf.vac1 %>% arrange(cid, year)
 stopifnot("each country-year must occur once" = !anyDuplicated(imf.vac1[c("cid", "year")]))
 stopifnot("each country must have consecutive years" =
