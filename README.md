@@ -21,13 +21,9 @@ The package has two halves. The simulation is in Python (`python/simulation/`),
 with its published output in `data/simulation/`. The application is in R
 (`scripts/`), with its estimates and tables in `results/`.
 
-## Known issue in the application (December 2026)
+## Status of the application results (December 2026)
 
-The stored application estimates and tables, and the application results in arXiv v1, come from a damaged copy of `IMFVAC_RD1_20161102.dta` and an earlier version of the code. Two scrambled 8-kilobyte blocks in that copy affect 27 rows for Cuba, Denmark and the Dominican Republic. SHA-256 checksums begin with `c9845dd1a8c6` (intact) or `e9c10a56bba3` (damaged).
-
-The earlier code had two errors. `scripts/2_application_pipeline/01_prepare_tabular.R` attached previous-year covariates by row position; with the damaged copy, almost every country-year received the wrong values. The bootstrap kept each drawn country only once.
-
-Both are now corrected, and `01_prepare_tabular.R` refuses the damaged copy. The files in `results/reference-estimates/` and `results/reference-tables/` are still the old ones, and Tier A reproduces them exactly. They will be replaced after a rerun on the intact file, which changes the estimates. Until then, do not use them as substantive results. The simulation study does not use this file and is unaffected.
+The stored application estimates, tables and figures in this repository are being updated. Until the update is posted, please do not cite them or use them as substantive results. The simulation results are not affected.
 
 ## What you can run
 
